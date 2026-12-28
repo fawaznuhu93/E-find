@@ -1,5 +1,3 @@
-import React from "react";
-
 type Props = {
   size?: "sm" | "md" | "lg";
   showWordmark?: boolean;
@@ -32,12 +30,26 @@ export default function BrandLogo({
         className="drop-shadow-sm shrink-0"
       >
         <defs>
-          <linearGradient id="efindBagGrad" x1="20" y1="30" x2="75" y2="85" gradientUnits="userSpaceOnUse">
+          <linearGradient
+            id="efindBagGrad"
+            x1="20"
+            y1="30"
+            x2="75"
+            y2="85"
+            gradientUnits="userSpaceOnUse"
+          >
             <stop offset="0%" stopColor="#4DA3FF" />
             <stop offset="55%" stopColor="#0A6CFF" />
             <stop offset="100%" stopColor="#061A40" />
           </linearGradient>
-          <linearGradient id="efindSwoosh" x1="10" y1="70" x2="95" y2="25" gradientUnits="userSpaceOnUse">
+          <linearGradient
+            id="efindSwoosh"
+            x1="10"
+            y1="70"
+            x2="95"
+            y2="25"
+            gradientUnits="userSpaceOnUse"
+          >
             <stop offset="0%" stopColor="#0A6CFF" />
             <stop offset="100%" stopColor="#4DA3FF" />
           </linearGradient>
@@ -52,15 +64,8 @@ export default function BrandLogo({
         />
 
         {/* Bag body with E cutout feel */}
-        <path
-          d="M20 30H74L67 76H14L20 30Z"
-          fill="#061A40"
-          rx="6"
-        />
-        <path
-          d="M27 37H65L61 70H22L27 37Z"
-          fill="url(#efindBagGrad)"
-        />
+        <path d="M20 30H74L67 76H14L20 30Z" fill="#061A40" />
+        <path d="M27 37H65L61 70H22L27 37Z" fill="url(#efindBagGrad)" />
 
         {/* Stylized E bars */}
         <path d="M30 40H58L57 46H31L30 40Z" fill="#061A40" />
@@ -74,7 +79,14 @@ export default function BrandLogo({
         />
 
         {/* Magnifying glass */}
-        <circle cx="84" cy="66" r="11" fill="white" stroke="#061A40" strokeWidth="5" />
+        <circle
+          cx="84"
+          cy="66"
+          r="11"
+          fill="white"
+          stroke="#061A40"
+          strokeWidth="5"
+        />
         <line
           x1="92"
           y1="74"
