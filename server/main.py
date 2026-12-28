@@ -271,11 +271,12 @@ app = FastAPI(title="E-Find API", version="1.0.0", lifespan=lifespan)
 origins_raw = os.getenv(
     "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
 )
-origins = [o.strip() for o in origins_raw.split(",") if o.strip()]
+origins = [o.strip().rstrip("/") for o in origins_raw.split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -313,8 +314,18 @@ def serialize_product(p: Product):
 
 
 # =========================================================
-# 8. HEALTH + AUTH
+# 8. ROOT + HEALTH + AUTH
 # =========================================================
+@app.get("/")
+def root():
+    return {
+        "service": "E-Find API",
+        "status": "running",
+        "health": "/api/health",
+        "docs": "/docs",
+    }
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok", "app": "E-Find"}
