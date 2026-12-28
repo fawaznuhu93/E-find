@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+venv/
+
+# Build output
+dist/
+build/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment files (secrets!)
+.env
+.env.*
+!.env.example
+
+# Uploaded product images
+server/uploads/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
